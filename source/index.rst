@@ -93,7 +93,7 @@ Our sponsors
 
   - a HP ProLiant DL360 G7, used as debian buildd server panguru.parisc-linux.org (March 2026)
 
-- `Peter Apian-Bennewitz <mailto:info@pab-opto.de>`__ sponsored 8 GB RAM and LED replacement parts for C3000 machines (Nov 2026)
+.. comment: `Peter Apian-Bennewitz <mailto:info@pab-opto.de>`__ sponsored 8 GB RAM and LED replacement parts for C3000 machines (Nov 2026)
 
 .. note::
 
