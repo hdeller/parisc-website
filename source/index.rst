@@ -106,7 +106,7 @@ PA-RISC Linux NEWS
 
 Oct 2026
 ~~~~~~~~
-- `Keith Monahan <mailto:keith@techtravels.org>`__ `developed patches which allow an installation of HP-UX 9.05 on QEMU with login prompt and VUE desktop <https://github.com/keithgh1/hpux905-qemu>`__
+- `Keith Monahan <mailto:keith@techtravels.org>`__ :doc:`developed patches which allow an installation of HP-UX 9.05 on QEMU with login prompt and VUE desktop <qemu_hpux905>`
 - `John David Anglin <mailto:danglin@gcc.gnu.org>`__ `fixed various secondary reload issues with LRA in gcc-11
   <https://gcc.gnu.org/pipermail/gcc-patches/2026-October/734137.html>`__
 
