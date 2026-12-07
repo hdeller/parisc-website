@@ -17,8 +17,7 @@ QEMU can emulate four different machines, Linux runs on all of them:
   with up to 16 concurrent PA7100LC CPUs (SMP). This is the default machine and the best supported one on qemu.
   It supports HP-UX 10.20 up to HP-UX 11v1.
 - a 32-bit `HP 715/64 desktop <https://www.openpa.net/systems/hp-9000_715.html>`__
-  with up to 16 concurrent PA7100LC CPUs (SMP). SCSI and network emulation is not yet stable on this machine.
-  It supports HP-UX 9 up to HP-UX 11v1.
+  with up to 8 concurrent PA7100LC CPUs (SMP). It supports HP-UX 9 up to HP-UX 11v1.
 - a 64-bit `HP C3700 workstation <https://www.openpa.net/systems/hp-visualize_b1000_c3000_c3600.html>`__
   with up to 16 concurrent PA8700 CPUs (SMP). This machine is able to boot 32-
   and 64-bit Linux- and HP-UX operating systems.
@@ -45,6 +44,7 @@ QEMU for PA-RISC developers and contributors
 - In 2026, `Keith Monahan <mailto:keith@techtravels.org>`__ wrote a `new NCR 53c710 SCSI driver based on the existing lsi53c895a driver <https://lists.nongnu.org/archive/html/qemu-devel/2026-07/msg00263.html>`__ and made it functional for Linux, HP-UX and BSD. As of July, upstreaming this new driver has started.
 - In 2026, `Abizer Lokhandwala <mailto:abizerlokhandwalastd10@gmail.com>`__ developed the driver to emulate the SuperIO chip (serial, parallel, IDE, USB) which was used in many B- and C-class series machines like the C3700. His driver was merged in September 2026.
 - `Mark Cave-Ayland <mailto:mark.cave-ayland@ilande.co.uk>`__ contributed various SCSI fixes and offers paid contract work on QEMU for PA-RISC
+- In 2026 `Keith Monahan <mailto:keith@techtravels.org>`__ started a Harmony sound card driver for the 715 machine. We plan to upstream it in 2027 with qemu-v12.
 
 .. _qemu_supported_guest_operating_systems:
 
@@ -362,7 +362,7 @@ Non-networking variant::
       -serial mon:stdio -accel tcg,thread=multi -smp cpus=4
 
 .. note::
-  | Credentials: 
+  | Credentials:
   | **Log-in:** root
   | **Password:** rootme
 
@@ -375,7 +375,7 @@ For example, if you see an error about key '1234ABCD', run::
 
   apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 1234ABCD
 
-Note: In newer Debian versions, apt-key is deprecated, but this approach 
+Note: In newer Debian versions, apt-key is deprecated, but this approach
 still works for the Debian images provided above.
 
 If you get any error such as **'gnupg, gnupg2 and gnupg1 do not seem to be installed, but one of them is required for this operation'** be sure to run these commands:
@@ -449,7 +449,7 @@ HP-UX
 - You will need a set of HP-UX PA-RISC installation CD-ROMS or DVDs
 
   - as of 2026 only booting 32-bit HP-UX is working. We are working on adding 64-bit support.
-  - starting from `HP-UX 10.x up to 11.11 (11i v1) <https://www.openpa.net/hp-ux_unix.html#hpux11i>`__
+  - starting from `HP-UX 9.05 up to 11.11 (11i v1) <https://www.openpa.net/hp-ux_unix.html#hpux11i>`__
   - only PA-RISC installation medias are supported. CDs for Itanium-2 based HP machines are NOT supported.
   - you may copy those CDs to ISO files for usage with qemu.
 
@@ -463,9 +463,6 @@ HP-UX
   reason is, that the HP-UX kernel from the other machine has drivers
   built-in and won't recognize the SCSI and network in the emulated
   virtual machine.
-
-- LASI NIC emulation and NCR 710 emulation is needed in order to be able
-  to boot older HP-UX releases.
 
 - Even physical HP machines were not able to boot every HP-UX 11 minor
   version. Check the HP support matrix at http://hpe.com/info/hpuxservermatrix
@@ -496,18 +493,26 @@ HP-UX
 - How to run full filesystem check: ``fsck -F vxfs -y -o full``
 - File downloads see https://archive.org/download/hpunix/
 
+
+HP-UX 9
+~~~~~~~
+
+HP-UX 9.05 with login prompt and VUE desktop runs on the 715 machine with QEMU 11.2 and higher, thanks to Keith Monahan.
+See :doc:`qemu_hpux905` for a step-by-step install with screenshots.
+
+
 HP-UX 10.20
 ~~~~~~~~~~~
 
-For HP-UX 10.20, you can find images at `archive.org <https://archive.org/details/hpux_20200510>`__.
+You can find images at `archive.org <https://archive.org/details/hpux_20200510>`__.
 The link contains both img and iso files for HP-UX 10.20.
 
-To run the image use the command(keep in mind this will run HPUX 10.20 with networking turned on)::
+To run the image use the command (keep in mind this will run HPUX 10.20 with networking turned on)::
 
     qemu-system-hppa -accel tcg,thread=multi -m 512 -drive if=scsi,bus=0,index=6,file=OS_test/hpux.img,format=raw -net nic,model=tulip -net user -boot c -serial mon:stdio -nographic
 
 .. note::
-   | Credentials: 
+   | Credentials:
    | **Log-in:** root
    | **Password:** p4ssw0rd
 
@@ -516,13 +521,6 @@ Note that the credentials provided at the archive.org link might not be valid.
 If you plan to manually install HP-UX 10.20 please note that the hard discs at that time often were less than 2 GB in size, e.g.::
 
     qemu-img create -f qcow2 hdd_for_hpux_1020.img 2G
-
-
-HP-UX 9
-~~~~~~~
-
-HP-UX 9.05 with login prompt and VUE desktop runs on the 715 machine with QEMU 11.2 and higher, thanks to Keith Monahan.
-See :doc:`qemu_hpux905` for a step-by-step install with screenshots.
 
 
 HP-UX 11iv1
@@ -665,11 +663,9 @@ Future QEMU work
 Possible enhancements:
 
 - Add MPE support (A400)A
-- Fix HP-UX 9 on 715/64
+- Harmony sound card in Lasi
 - Add STI ROM for ATI / VGA graphic cards
 - Improve Diva card emulation
-- Started: Emulate built-in LASI SCSI controller instead of PCI SCSI add-on card
-- Harmony sound card in Lasi
 - Fix virtio-drivers in SeaBIOS (missing endianess conversions, because SeaBIOS is originally only Little-endian for x86)
 - Emulate a 712 and/or j5000 machine
 - Does HP-UX has some kind of "sleep" assembler instruction in it's idle loop which can be used to lower qemu power consumption?
