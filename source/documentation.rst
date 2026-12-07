@@ -64,6 +64,7 @@ Documentation
    processor_dependent_code.rst
    puffin_fest_2000.rst
    qemu.rst
+   qemu_hpux905.rst
    random_reverse_engineering_notes.rst
    register_conventions.rst
    registers.rst

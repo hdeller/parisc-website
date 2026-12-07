@@ -521,23 +521,8 @@ If you plan to manually install HP-UX 10.20 please note that the hard discs at t
 HP-UX 9
 ~~~~~~~
 
-Thanks to Keith Monahan, HP-UX 9.05 with login prompt and VUE desktop will work on the 715 machine on QEMU v11.2 and higher. For detailed info, visit::
-
-        https://github.com/keithgh1/hpux905-qemu
-        https://github.com/keithgh1/qemu-hppa/commits/harmony/
-
-To install, download the two HP-UX 9.05 CDs ("S700 Install Disc B2826-13668" and "S700 Core B2826-13669") from the Internet Archive https://archive.org/details/hp-ux-9.05-s700-May1994::
-
-     ./qemu-system-hppa -machine 715 -m 128 -drive file=HP-UX_9.05_S700_Install_Disc_B2826-13668.iso,if=scsi,index=2,media=cdrom,format=raw  -drive file=hdd_hpux_9.img,if=none,id=hd6,format=qcow2,cache=writethrough -device scsi-hd,drive=hd6,bus=scsi.0,scsi-id=6,vendor=SEAGATE,product=ST12400N -nic user -boot d -icount shift=4
-
-Note: You need "-icount shift=4"  with graphics, othrwise the X server's timing calibration fails.
-
-The guest is on QEMU's user-mode network, but HP-UX is installed standalone, so its network card has no address. To bring it up, run this as root on each boot::
-
-        ifconfig lan0 10.0.2.15 netmask 255.255.255.0 up
-        route add default 10.0.2.2 1
-
-The guest can then reach the host as 10.0.2.2 and the internet through it (ping, ftp, telnet). For name lookups, put nameserver 10.0.2.3 in /etc/resolv.conf. Connections from the host into the guest aren't set up.
+HP-UX 9.05 with login prompt and VUE desktop runs on the 715 machine with QEMU 11.2 and higher, thanks to Keith Monahan.
+See :doc:`qemu_hpux905` for a step-by-step install with screenshots.
 
 
 HP-UX 11iv1
