@@ -466,8 +466,7 @@ HP-UX
 
 - Even physical HP machines were not able to boot every HP-UX 11 minor
   version. Check the HP support matrix at http://hpe.com/info/hpuxservermatrix
-  and the summary of openpa at https://www.openpa.net/hp-ux_11i.html
-  for an overview.
+  and the summary at https://www.openpa.net/hp-ux_11i.html for an overview.
 
 - `Astrobaby wrote about his test results.  <https://astr0baby.wordpress.com/2019/04/28/running-hp-ux-11-11-on-qemu-system-hp>`__
 
@@ -491,7 +490,6 @@ HP-UX
   - dtwm Window Manager: start "xinit", then run "/usr/dt/bin/dtwm".
 
 - How to run full filesystem check: ``fsck -F vxfs -y -o full``
-- File downloads see https://archive.org/download/hpunix/
 
 
 HP-UX 9

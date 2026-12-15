@@ -104,6 +104,10 @@ Our sponsors
 PA-RISC Linux NEWS
 ------------------
 
+Dec 2026
+~~~~~~~~
+- `John David Anglin <mailto:danglin@gcc.gnu.org>`__ `added support to GNU ld for multiple stub sections and long branch stubs <https://sourceware.org/git/?p=binutils-gdb.git;a=commit;h=d8ef2d283b2b605b39f1a7a10bddf1d5fcc0d416>`__. GCC 17 now bootstraps using GNU ld on hppa64-hp-hpux11.11.  First time in more than 20 years!
+
 Oct 2026
 ~~~~~~~~
 - `Keith Monahan <mailto:keith@techtravels.org>`__ :doc:`developed patches which allow an installation of HP-UX 9.05 on QEMU with login prompt and VUE desktop <qemu_hpux905>`
