@@ -40,11 +40,13 @@ QEMU for PA-RISC developers and contributors
 - In Oct 2017, `Richard Henderson <mailto:rth@twiddle.net>`__ provided the QEMU CPU emulation and some QEMU PA-RISC hardware drivers.
 - Since 2019, `Sven Schnelle <mailto:svens@stackframe.org>`__ provided many fixes in QEMU and SeaBIOS (SCSI, CPU emulation fixes, SeaBIOS PDC firmware, fixes for HP-UX support e.g. in LSI 53c895a driver).
 - In 2025, `Soumyajyotii Ssarkar <mailto:soumyajyotisarkar23@gmail.com>`__ developed the NCR 53c710 SCSI driver and the LASI i82596 network driver as part of his GSoC 2025 participation. Both drivers were merged in 2025.
-- In 2026, `Emmanuel Ugwu <mailto:emmanuelugwu121@gmail.com>`__ started development of a SCSI TAPE driver for QEMU. This driver is currently waiting for update.
-- In 2026, `Keith Monahan <mailto:keith@techtravels.org>`__ wrote a `new NCR 53c710 SCSI driver based on the existing lsi53c895a driver <https://lists.nongnu.org/archive/html/qemu-devel/2026-07/msg00263.html>`__ and made it functional for Linux, HP-UX and BSD. As of July, upstreaming this new driver has started.
-- In 2026, `Abizer Lokhandwala <mailto:abizerlokhandwalastd10@gmail.com>`__ developed the driver to emulate the SuperIO chip (serial, parallel, IDE, USB) which was used in many B- and C-class series machines like the C3700. His driver was merged in September 2026.
+- In 2026, `Keith Monahan <mailto:keith@techtravels.org>`__ wrote a `new NCR 53c710 SCSI driver based on the existing lsi53c895a driver <https://lists.nongnu.org/archive/html/qemu-devel/2026-07/msg00263.html>`__ and made it functional for Linux, HP-UX and BSD. This driver has been merged into QEMU v11.2.
+- In 2026, `Abizer Lokhandwala <mailto:abizerlokhandwalastd10@gmail.com>`__ developed the driver to emulate the SuperIO chip (serial, parallel, IDE, USB) which was used in many B- and C-class series machines like the C3700. His driver was merged in September 2026 for QEMU 11.2.
 - `Mark Cave-Ayland <mailto:mark.cave-ayland@ilande.co.uk>`__ contributed various SCSI fixes and offers paid contract work on QEMU for PA-RISC
+- In 2026, `Craig Lalley <mailto:mr_lalley@yahoo.com>`__ contributed many patches for SeaBIOS and QEMU to enhance A400 support with the goal to improve MPE support (Elroy PCI, SCSI fixes, TAPE driver).
 - In 2026 `Keith Monahan <mailto:keith@techtravels.org>`__ started a Harmony sound card driver for the 715 machine. We plan to upstream it in 2027 with qemu-v12.
+- In 2026 `Matt Turner <mailto:mattst88@gmail.com>`__ provided lots of fixes and improvements in CPU and FPU emulation.
+
 
 .. _qemu_supported_guest_operating_systems:
 

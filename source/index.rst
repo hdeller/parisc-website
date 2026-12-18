@@ -107,6 +107,8 @@ PA-RISC Linux NEWS
 Dec 2026
 ~~~~~~~~
 - `John David Anglin <mailto:danglin@gcc.gnu.org>`__ `added support to GNU ld for multiple stub sections and long branch stubs <https://sourceware.org/git/?p=binutils-gdb.git;a=commit;h=d8ef2d283b2b605b39f1a7a10bddf1d5fcc0d416>`__. GCC 17 now bootstraps using GNU ld on hppa64-hp-hpux11.11.  First time in more than 20 years!
+- `QEMU 11.2 was released. <https://wiki.qemu.org/ChangeLog/11.2>`__. See :doc:`instructions how to install HP-UX 9.05 on QEMU <qemu_hpux905>`.
+- `Matt Turner <mailto:mattst88@gmail.com>`__ created patches to support ATI graphic cards on C8000 workstations with PARISC-Linux. Testing is ongoing.
 
 Oct 2026
 ~~~~~~~~
@@ -125,7 +127,8 @@ Aug 2026
 
 June 2026
 ~~~~~~~~~
-- The QEMU SCSI TAPE project will sadly not be funded by Google this year. `Emmanuel Ugwu <mailto:emmanuelugwu121@gmail.com>`__ nevertheless stepped up and wants to develop the SCSI TAPE driver. Lots of other fixes and new functions were added to the QEMU linux-user emulation. 
+- The QEMU SCSI TAPE project will sadly not be funded by Google this year.
+- Many fixes and new functions were added to the QEMU linux-user emulation.
 
 May 2026
 ~~~~~~~~~
