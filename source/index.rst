@@ -109,6 +109,8 @@ Dec 2026
 - `John David Anglin <mailto:danglin@gcc.gnu.org>`__ `added support to GNU ld for multiple stub sections and long branch stubs <https://sourceware.org/git/?p=binutils-gdb.git;a=commit;h=d8ef2d283b2b605b39f1a7a10bddf1d5fcc0d416>`__. GCC 17 now bootstraps using GNU ld on hppa64-hp-hpux11.11.  First time in more than 20 years!
 - `QEMU 11.2 was released. <https://wiki.qemu.org/ChangeLog/11.2>`__. See :doc:`instructions how to install HP-UX 9.05 on QEMU <qemu_hpux905>`.
 - `Matt Turner <mailto:mattst88@gmail.com>`__ created patches to support ATI graphic cards on C8000 workstations with PARISC-Linux. Testing is ongoing.
+- A driver for the Harmony sound chip in 715 and B160L machines from `Keith Monahan <mailto:keith@techtravels.org>`__ chip was merged for QEMU-v12.
+
 
 Oct 2026
 ~~~~~~~~

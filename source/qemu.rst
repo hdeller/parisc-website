@@ -44,8 +44,8 @@ QEMU for PA-RISC developers and contributors
 - In 2026, `Abizer Lokhandwala <mailto:abizerlokhandwalastd10@gmail.com>`__ developed the driver to emulate the SuperIO chip (serial, parallel, IDE, USB) which was used in many B- and C-class series machines like the C3700. His driver was merged in September 2026 for QEMU 11.2.
 - `Mark Cave-Ayland <mailto:mark.cave-ayland@ilande.co.uk>`__ contributed various SCSI fixes and offers paid contract work on QEMU for PA-RISC
 - In 2026, `Craig Lalley <mailto:mr_lalley@yahoo.com>`__ contributed many patches for SeaBIOS and QEMU to enhance A400 support with the goal to improve MPE support (Elroy PCI, SCSI fixes, TAPE driver).
-- In 2026 `Keith Monahan <mailto:keith@techtravels.org>`__ started a Harmony sound card driver for the 715 machine. We plan to upstream it in 2027 with qemu-v12.
-- In 2026 `Matt Turner <mailto:mattst88@gmail.com>`__ provided lots of fixes and improvements in CPU and FPU emulation.
+- In 2026 `Keith Monahan <mailto:keith@techtravels.org>`__ provided a driver for the Harmony sound card in the 715 and B160L machines. The driver was merged for qemu-v12.
+- In 2026 `Matt Turner <mailto:mattst88@gmail.com>`__ provided lots of fixes and improvements in CPU and FPU emulation in qemu-v11.2.
 
 
 .. _qemu_supported_guest_operating_systems:
@@ -662,8 +662,7 @@ Future QEMU work
 
 Possible enhancements:
 
-- Add MPE support (A400)A
-- Harmony sound card in Lasi
+- Add MPE support A400
 - Add STI ROM for ATI / VGA graphic cards
 - Improve Diva card emulation
 - Fix virtio-drivers in SeaBIOS (missing endianess conversions, because SeaBIOS is originally only Little-endian for x86)
