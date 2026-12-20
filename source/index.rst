@@ -110,7 +110,7 @@ Dec 2026
 - `QEMU 11.2 was released. <https://wiki.qemu.org/ChangeLog/11.2>`__. See :doc:`instructions how to install HP-UX 9.05 on QEMU <qemu_hpux905>`.
 - `Matt Turner <mailto:mattst88@gmail.com>`__ created patches to support ATI graphic cards on C8000 workstations with PARISC-Linux. Testing is ongoing.
 - A driver for the Harmony sound chip in 715 and B160L machines from `Keith Monahan <mailto:keith@techtravels.org>`__ chip was merged for QEMU-v12.
-
+- `Matt Turner <mailto:mattst88@gmail.com>`__ plans to `add sanitizer runtime support for PA-RISC in compiler-rt. <https://discourse.llvm.org/t/rfc-alpha-pa-risc-and-ia-64-linux-support-in-compiler-rt-sanitizers-peripheral-tier/93107>`__
 
 Oct 2026
 ~~~~~~~~
