@@ -108,9 +108,10 @@ Dec 2026
 ~~~~~~~~
 - `John David Anglin <mailto:danglin@gcc.gnu.org>`__ `added support to GNU ld for multiple stub sections and long branch stubs <https://sourceware.org/git/?p=binutils-gdb.git;a=commit;h=d8ef2d283b2b605b39f1a7a10bddf1d5fcc0d416>`__. GCC 17 now bootstraps using GNU ld on hppa64-hp-hpux11.11.  First time in more than 20 years!
 - `QEMU 11.2 was released. <https://wiki.qemu.org/ChangeLog/11.2>`__. See :doc:`instructions how to install HP-UX 9.05 on QEMU <qemu_hpux905>`.
-- `Matt Turner <mailto:mattst88@gmail.com>`__ created patches to support ATI graphic cards on C8000 workstations with PARISC-Linux. Testing is ongoing.
+- `Matt Turner <mailto:mattst88@gmail.com>`__ provided patches to support ATI AGP graphic cards on C8000 workstations with PARISC-Linux.
 - A driver for the Harmony sound chip in 715 and B160L machines from `Keith Monahan <mailto:keith@techtravels.org>`__ chip was merged for QEMU-v12.
-- `Matt Turner <mailto:mattst88@gmail.com>`__ plans to `add sanitizer runtime support for PA-RISC in compiler-rt. <https://discourse.llvm.org/t/rfc-alpha-pa-risc-and-ia-64-linux-support-in-compiler-rt-sanitizers-peripheral-tier/93107>`__
+- `Matt Turner <mailto:mattst88@gmail.com>`__ added `perf support to the Linux kernel for 64-bit CPUs <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=43a44f682f8bc4e01e24a2d66c72bdf595f0acb7>`__ and plans to `add sanitizer runtime support for PA-RISC in compiler-rt. <https://discourse.llvm.org/t/rfc-alpha-pa-risc-and-ia-64-linux-support-in-compiler-rt-sanitizers-peripheral-tier/93107>`__
+- Dave fixed a `tricky kernel bug in the __get_user() handlers which existed since kernel 6.17 <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=f2bec61d798b56168af6d1ffdeec6eee7abcf181>`__
 
 Oct 2026
 ~~~~~~~~

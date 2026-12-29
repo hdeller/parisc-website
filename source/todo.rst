@@ -2059,6 +2059,45 @@ Kernel 7.4
 - parisc: eisa_enumerator: Fix out-of-bounds reads of the EEPROM buffer
 - `parisc: irq: Trace hardirq state in do_cpu_irq_mask() <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=a739c9192173c0437ed3c76f87f5a39532ef9fe1>`__
 - `parisc: Fix register corruption in 32-bit dynamic ftrace <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=e9c14351f84f2ddf4aae2914979c0378bc14460a>`__
+- `parisc: uaccess: Avoid double evaluation of ptr in __get_user() <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=f2bec61d798b56168af6d1ffdeec6eee7abcf181>`__ (backported to v5.4+)
+- `parisc: align the boot wrapper's page-aligned BSS <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=9241cebd55f90cf3a8de1b91f3dcf8d62c6c4e1b>`__ (backported to all)
+- parisc: Let RCU watch interrupts taken from idle
+- parisc: unwind: Stop at interruptions from user space
+- parisc: Use inc_irq_stat() for the FP assist and unaligned counters
+- parisc: Don't enable interrupts in ipi_interrupt()
+- parisc: Don't sleep with pdc_lock held when taking down a CPU
+- parisc: fix incorrect resource flags assignment in eisa_probe()
+
+
+Kernel 7.5
+----------
+- parisc: pci-dma: Handle allocation failures in arch_dma_alloc()
+- fs/exec: Fix off-by-one stack expansion overshoot on CONFIG_STACK_GROWSUP
+- parisc: Load the CPU number with ldw in the TOC handler
+- parisc: Fix the HPMC handler stack on SMP kernels
+- parisc: Let only one CPU run the HPMC handler
+- parisc: Pass the fifth PDC argument in a register in the HPMC handler
+- parisc: Skip the IODC console init in the HPMC handler on 64-bit
+- parisc: Print the parisc_terminate() report on nbcon consoles
+- parisc: perf: swap the PCX-U and PCX-W RDR tables
+- parisc: perf: add an RDR table for PCX-W2 (PA-8700)
+- parisc: perf: add PA-8800/PA-8900 RDR and DR2 access
+- parisc: perf: program the PA-8800/PA-8900 counters
+- `parisc: perf: add a perf events PMU for PA-8800/PA-8900 <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=43a44f682f8bc4e01e24a2d66c72bdf595f0acb7>`__
+- parisc: perf: add PA-8800/PA-8900 event sets and an instruction filter
+- parisc: perf: add PA-8800/PA-8900 memory and branch events
+- `parisc: Synchronize cr16 across CPUs on SMP <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=56c924a3701d1cca25d5fb22463adf6561d7abb9>`__
+- `parisc: sba_iommu: clear undocumented ROPE_CFG bit 2 on Pluto <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=02702a0c189ee62dce3108402e6567663a6b5e4e>`__ (backported to all)
+- `parisc: sba_iommu: fix mappings of more than BITS_PER_LONG IOVA pages <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=02702a0c189ee62dce3108402e6567663a6b5e4e>`__ (backported to all)
+- parisc: iommu-helpers: let iommu_coalesce_chunks() fail
+- parisc: sba_iommu: return errors when out of IOVA space
+- parisc: sba_iommu: move sba_alloc_range() below sba_free_range()
+- parisc: sba_iommu: release delayed frees before failing a mapping
+- parisc: ccio-dma: return errors when out of IOVA space
+- `parisc: Drop 64-bit csum_ipv6_magic() inline assembly variant <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=02702a0c189ee62dce3108402e6567663a6b5e4e>`__ (backported to all)
+- parisc: fix race in iosapic_unmask_irq() missing spinlock
+- parisc: fix NULL pointer dereference in ccio_cujo20_fixup()
+
 
 .. _done_items:
 
